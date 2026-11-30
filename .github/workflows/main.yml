@@ -1,0 +1,25 @@
+name: Frontend Project Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Project Files
+        run: |
+          echo "Checking project files..."
+          test -f index.html
+          test -f style.css
+          test -f Dockerfile
+          echo "All project files exist!"
+
+      - name: Workflow Success
+        run: echo "GitHub Actions executed successfully!"
